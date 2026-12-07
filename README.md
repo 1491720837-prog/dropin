@@ -7,8 +7,6 @@
 
 让知识在需要的时候找到你。
 
-## 让知识在需要的时候找到你。
-
 From People Finding Knowledge to Knowledge Finding People.
 
 **从一个收藏入口，到一个主动陪你学习的 AI 助手。**
