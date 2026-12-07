@@ -17,6 +17,17 @@
 
 手机飞书打开原始来源。已在 Mac 导入 Folio 的文章可以关联到对应项目和资料，打开工作台时可从对应文献继续。
 
+## 看一次完整流程
+
+在飞书投递文章并指定时段。系统在临时忙碌时暂缓，转为空闲后发送带原文链接的提醒。下图根据真实测试消息和决策记录整理。
+
+![飞书收件、暂缓和发送的真实联调时间线](docs/images/verified-reading-flow.png)
+
+打开 Mac 上的 Folio，左侧「DropIn 阅读清单」显示待读和已读。仅收藏的文章也会入列，可以随时打开原文、标为已读或移回待读。适合开始阅读时，Folio 顶栏显示「现在可以读」，点开会定位到左侧的文章推荐。
+
+<img src="docs/images/folio-reading-prompt.png" alt="实际的 Folio 顶栏阅读提示">
+<img src="docs/images/folio-reading-list.png" width="245" alt="实际的 Folio 待读和已读分区">
+
 ## 本地体验
 
 准备 Node.js 22.13 或更新版本。演示使用模拟时间和模拟飞书，运行时无需安装依赖或准备账号。

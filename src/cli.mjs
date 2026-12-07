@@ -6,6 +6,7 @@ import { Store, actionId } from './store.mjs';
 import { feishuCalendar, listenFeishu, sendFeishu } from './feishu.mjs';
 import { folioLink, matchBackup } from './folio.mjs';
 import { decide } from './policy.mjs';
+import { createFolioServer } from './folio-http.mjs';
 import { createInterpreter } from './model.mjs';
 
 try { loadEnvFile(); } catch (error) { if (error.code !== 'ENOENT') throw error; }
@@ -54,6 +55,15 @@ async function serve() {
       url: process.env.DROPIN_MODEL_URL, model: process.env.DROPIN_MODEL_NAME, apiKey: process.env.DROPIN_MODEL_KEY,
     }),
   });
+  const chat = process.env.DROPIN_FOLIO_CHAT;
+  const origins = (process.env.DROPIN_FOLIO_ORIGINS ??
+    'http://127.0.0.1:4319,http://localhost:4319,http://127.0.0.1:4318,http://localhost:4318').split(',');
+  let folioServer;
+  if (/^oc_[a-zA-Z0-9]+$/.test(chat ?? '')) {
+    folioServer = createFolioServer({ store, agent, chat, origins });
+    folioServer.on('error', error => console.error('Folio 面板监听失败', error.code));
+    folioServer.listen(43817, '127.0.0.1', () => console.error('Folio 阅读面板已接通。'));
+  }
   let tick;
   function drain() {
     if (tick) return tick;
@@ -74,6 +84,7 @@ async function serve() {
   } finally {
     clearInterval(timer);
     await tick;
+    if (folioServer?.listening) await new Promise(resolve => folioServer.close(resolve));
     store.close();
   }
 }

@@ -213,11 +213,11 @@ export class Agent {
     for (const action of this.store.pending()) await this.deliver(action);
   }
 
-  async folio(chat, { mappedOnly = false } = {}) {
+  async folio(chat, { mappedOnly = false, limit = 6 } = {}) {
     const now = this.clock();
-    const tasks = this.store.tasks(chat).filter(task => task.status === 'planned' && (!mappedOnly || this.store.folioLink(task.id)));
+    const tasks = this.store.tasks(chat).filter(task => task.status === 'planned' && now >= task.plan.start &&
+      now + task.plan.minutes * MINUTE <= task.plan.end && (!mappedOnly || this.store.folioLink(task.id))).slice(0, limit);
     for (const task of tasks) {
-      if (now < task.plan.start || now + task.plan.minutes * MINUTE > task.plan.end) continue;
       const calendar = await this.getCalendar(now, now + (task.plan.minutes + 1) * MINUTE);
       const latest = this.store.task(task.id, chat);
       const context = this.context(latest, calendar, this.clock(), 'folio');

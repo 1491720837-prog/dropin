@@ -225,3 +225,19 @@ test('候选时间不明确时要求澄清，模型建议需要本人确认', as
   assert.ok(run.output[0].text.includes('明天下午找时间读'));
   assert.equal(run.reminderCount(), 0);
 });
+
+test('宽泛时段跳过两段较短空档，在满足连续时长的空档提醒', async t => {
+  const start = Date.parse(base);
+  const run = fixture(t, { calendar: async () => [
+    { start: start + 3 * minute, end: start + 8 * minute },
+    { start: start + 12 * minute, end: start + 17 * minute },
+  ] });
+  await run.receive(link + ' 今天下午有连续10分钟空档时提醒我');
+  await run.agent.tick();
+  run.wait(8);
+  await run.agent.tick();
+  assert.equal(run.reminderCount(), 0);
+  run.wait(9);
+  await run.agent.tick();
+  assert.equal(run.reminderCount(), 1);
+});

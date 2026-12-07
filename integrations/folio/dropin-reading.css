@@ -1,0 +1,59 @@
+.dropin-reading {
+  min-height: 0;
+  max-height: 43vh;
+  overflow: auto;
+  padding: 10px 8px;
+  margin: 0 8px;
+  border-top: 1px solid var(--line, #dedcd7);
+}
+.dropin-reading-head,
+.dropin-reading-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+.dropin-reading-head {
+  margin-bottom: 7px;
+  font-size: 13px;
+}
+.dropin-reading-note {
+  font-size: 12px;
+  color: var(--muted, #646464);
+}
+.dropin-reading-note:empty {
+  display: none;
+}
+.dropin-reading-group summary {
+  padding: 6px 0;
+  font-size: 13px;
+  cursor: pointer;
+}
+.dropin-reading-item {
+  display: grid;
+  gap: 5px;
+  padding: 7px 6px;
+  border-top: 1px solid var(--line, #dedcd7);
+  font-size: 12px;
+}
+.dropin-reading-item strong {
+  overflow-wrap: anywhere;
+}
+.dropin-reading-actions {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.dropin-reading-actions button,
+.dropin-reading-actions a {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.dropin-opportunity {
+  white-space: nowrap;
+}
