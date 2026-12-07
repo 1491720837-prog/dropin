@@ -1,2 +1,11 @@
-# dropin
-DropIn helps you find the right time to start reading articles you already saved.
+# DropIn
+
+DropIn 是一个个人阅读 Agent，帮你为已经想读的文章找到合适的开始时间。
+
+## 一期场景
+
+在手机飞书中转发一篇文章，告诉 DropIn「今天下午有连续 20 分钟空档时，提醒我读这篇」。到了合适的时间，提醒会附上可直接打开的文章链接。临时加会时，系统会重新检查是否适合发送。你也能在飞书中改期或结束这项阅读安排。
+
+## 项目状态
+
+MVP 开发中。可运行的演示版本、产品方案、决策与测试案例、本地运行说明会随版本发布。
