@@ -1,14 +1,6 @@
 # DropIn 2.0
 **DropIn — Less Searching, More Learning.**
 
-让知识不再止于收藏。
-
-让学习自然地发生。
-
-让知识在需要的时候找到你。
-
-From People Finding Knowledge to Knowledge Finding People.
-
 **从一个收藏入口，到一个主动陪你学习的 AI 助手。**
 
 DropIn 是一个面向日常学习、深度阅读和知识工作的主动式个人知识助手（Proactive Personal Knowledge Agent）。
