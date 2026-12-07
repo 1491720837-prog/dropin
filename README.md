@@ -6,9 +6,23 @@
 
 ## 两期怎么演进
 
+![从信息到知识，主动式碎片化学习 Agent 设计研究](docs/images/phase-two-cover.webp)
+
 这个项目从一个日常问题出发。看到好文章时，我通常只来得及转发到文件传输助手。等有空了，往往已忘了这篇文章，即使想起来，也得回到聊天记录里找链接。
 
-两期沿用同一研究背景。课程项目通过用户调研和竞品分析，梳理了「找、存、理、取、用、全」的知识管理链路，以及知识复现难、复用难、难以持续积累成体系的问题。二期从其中选择一个我每天会遇到的断点，从**保存一篇想读的文章**走到**在合适的时候真正开始读**。
+### 二期的研究背景
+
+**用户调研。** 一期研究了用户怎样接收碎片信息、使用收藏，以及何时愿意重新打开它们。这些行为是二期选择飞书转发入口和阅读提醒的出发点。
+
+![一期 User Study 用户调研](docs/images/course/user-study.webp)
+
+**市场调研与知识管理链路。** 一期以「找、存、理、取、用、全」梳理知识管理工具。二期沿用这条链路，从保存一篇已经想读的文章，到在合适的时刻重新找到它并开始读。
+
+![一期市场调研与找、存、理、取、用、全链路](docs/images/course/market-and-knowledge-path.webp)
+
+**核心痛点。** 课程研究总结出知识难取、难用、难全。二期优先处理从「存下」到「开始读」的这一步。
+
+![一期研究梳理的三个核心痛点](docs/images/course/core-pain-points.webp)
 
 | 阶段 | 主要变化 |
 | --- | --- |
@@ -94,16 +108,38 @@ node src/cli.mjs replay 100
 
 **《从信息到知识：主动式碎片化学习 Agent 设计研究》** 是与华为合作的课程研究课题。以下为课程阶段的团队原始产出。本文前面的用户需求和知识管理链路来自这段研究，二期的策略图和运行截图则来自本仓库的实现。
 
-- [课程原型演示视频 · 1 分 06 秒（MP4）](https://github.com/1491720837-prog/dropin/releases/download/phase-1-research/dropin-phase-1-demo.mp4)
-- [29 页完整汇报 PPT（PDF）](https://github.com/1491720837-prog/dropin/releases/download/phase-1-research/dropin-phase-1-course.pdf)
-- [课程档案下载页](https://github.com/1491720837-prog/dropin/releases/tag/phase-1-research)
+### 一期原型视频
 
-**一期交互原型展示**
+https://github.com/user-attachments/assets/37fdf939-bd3f-40fd-b07d-d713f51a9cd5
 
-![一期汇报原图，手机端原型界面合集](docs/images/phase-one-prototype.webp)
+[下载 720p 视频](https://github.com/1491720837-prog/dropin/releases/download/phase-1-research/dropin-phase-1-demo.mp4) · [查看 29 页完整 PPT](https://github.com/1491720837-prog/dropin/releases/download/phase-1-research/dropin-phase-1-course.pdf)
 
-**一期策略图节选**
+### 难取 · 知识复现难
 
-| 分层架构 | 输入、系统与输出流程 |
-| --- | --- |
-| [![一期汇报的分层架构图](docs/images/phase-one-layered-diagram.webp)](docs/images/phase-one-layered-diagram.webp) | [![一期汇报的输入、系统与输出流程图](docs/images/phase-one-flow-chart.webp)](docs/images/phase-one-flow-chart.webp) |
+![难取章节封面](docs/images/course/recall-cover.webp)
+
+![挑战一的核心痛点和核心需求](docs/images/course/recall-needs.webp)
+
+![难取设计策略 Intention Model](docs/images/course/recall-intention-model.webp)
+
+![难取交互流程](docs/images/course/recall-interaction-flow.webp)
+
+### 难用 · 知识复用难
+
+![难用章节封面](docs/images/course/reuse-cover.webp)
+
+![挑战二的核心痛点和核心需求](docs/images/course/reuse-needs.webp)
+
+![难用设计策略](docs/images/course/reuse-strategy.webp)
+
+### 难全 · 知识体系化难
+
+![难全章节封面](docs/images/course/systematize-cover.webp)
+
+![挑战三与学习反馈](docs/images/course/systematize-challenge.webp)
+
+![一期原型界面合集](docs/images/phase-one-prototype.webp)
+
+![一期分层架构图 Layered Diagram](docs/images/phase-one-layered-diagram.webp)
+
+![一期系统流程图 Flow Chart](docs/images/phase-one-flow-chart.webp)
