@@ -198,6 +198,10 @@ DropIn 二期现有版本已围绕飞书 IM Bot、待读收集与进度管理、
 
 ## 一期课程档案
 
+<details>
+<summary><strong>查看一期课程档案 · 研究、原型视频与设计图</strong></summary>
+
+
 **《从信息到知识：主动式碎片化学习 Agent 设计研究》** 是D&I与华为合作的课程研究课题。
 
 ### 一期原型视频
@@ -208,43 +212,53 @@ https://github.com/user-attachments/assets/37fdf939-bd3f-40fd-b07d-d713f51a9cd5
 
 **用户调研。** 一期研究了用户怎样接收碎片信息、使用收藏，以及何时愿意重新打开它们。这些行为是二期选择飞书转发入口和阅读提醒的出发点。
 
-![一期 User Study 用户调研](docs/images/course/user-study.webp)
-
 **市场调研与知识管理链路。** 一期以「找、存、理、取、用、全」梳理知识管理工具。二期沿用这条链路，从保存一篇已经想读的文章，到在合适的时刻重新找到它并开始读。
-
-![一期市场调研与找、存、理、取、用、全链路](docs/images/course/market-and-knowledge-path.webp)
 
 **核心痛点。** 课程研究总结出知识难取、难用、难全。二期优先处理从「存下」到「开始读」的这一步。
 
-![一期研究梳理的三个核心痛点](docs/images/course/core-pain-points.webp)
-
+<table>
+<tr><th width="50%">一期 User Study 用户调研</th><th width="50%">一期市场调研与找、存、理、取、用、全链路</th></tr>
+<tr><td><a href="docs/images/course/user-study.webp"><img src="docs/images/course/user-study.webp" alt="一期 User Study 用户调研" width="100%"></a></td><td><a href="docs/images/course/market-and-knowledge-path.webp"><img src="docs/images/course/market-and-knowledge-path.webp" alt="一期市场调研与找、存、理、取、用、全链路" width="100%"></a></td></tr>
+<tr><td>了解用户的收藏习惯、学习动机和可接受的数据范围。</td><td>用「找、存、理、取、用、全」整理产品覆盖的环节。</td></tr>
+<tr><th width="50%">一期研究梳理的三个核心痛点</th><td></td></tr>
+<tr><td><a href="docs/images/course/core-pain-points.webp"><img src="docs/images/course/core-pain-points.webp" alt="一期研究梳理的三个核心痛点" width="100%"></a></td><td></td></tr>
+<tr><td>归纳知识难取、难用、难全三个问题。</td><td></td></tr>
+</table>
 
 ### 难取 · 知识复现难
 
-![难取章节封面](docs/images/course/recall-cover.webp)
-
-![挑战一的核心痛点和核心需求](docs/images/course/recall-needs.webp)
-
-![难取设计策略 Intention Model](docs/images/course/recall-intention-model.webp)
-
-![难取交互流程](docs/images/course/recall-interaction-flow.webp)
+<table>
+<tr><th width="50%">难取章节封面</th><th width="50%">挑战一的核心痛点和核心需求</th></tr>
+<tr><td><a href="docs/images/course/recall-cover.webp"><img src="docs/images/course/recall-cover.webp" alt="难取章节封面" width="100%"></a></td><td><a href="docs/images/course/recall-needs.webp"><img src="docs/images/course/recall-needs.webp" alt="挑战一的核心痛点和核心需求" width="100%"></a></td></tr>
+<tr><td>说明知识复现的挑战。</td><td>梳理什么时候需要把知识找回来。</td></tr>
+<tr><th width="50%">难取设计策略 Intention Model</th><th width="50%">难取交互流程</th></tr>
+<tr><td><a href="docs/images/course/recall-intention-model.webp"><img src="docs/images/course/recall-intention-model.webp" alt="难取设计策略 Intention Model" width="100%"></a></td><td><a href="docs/images/course/recall-interaction-flow.webp"><img src="docs/images/course/recall-interaction-flow.webp" alt="难取交互流程" width="100%"></a></td></tr>
+<tr><td>展示 Intention Model 如何组织意图和介入方式。</td><td>展示从触发到呈现的交互流程。</td></tr>
+</table>
 
 ### 难用 · 知识复用难
 
-![难用章节封面](docs/images/course/reuse-cover.webp)
-
-![挑战二的核心痛点和核心需求](docs/images/course/reuse-needs.webp)
-
-![难用设计策略](docs/images/course/reuse-strategy.webp)
+<table>
+<tr><th width="50%">难用章节封面</th><th width="50%">挑战二的核心痛点和核心需求</th></tr>
+<tr><td><a href="docs/images/course/reuse-cover.webp"><img src="docs/images/course/reuse-cover.webp" alt="难用章节封面" width="100%"></a></td><td><a href="docs/images/course/reuse-needs.webp"><img src="docs/images/course/reuse-needs.webp" alt="挑战二的核心痛点和核心需求" width="100%"></a></td></tr>
+<tr><td>说明收藏后仍难以应用的问题。</td><td>从核心痛点提炼复用需求。</td></tr>
+<tr><th width="50%">难用设计策略</th><td></td></tr>
+<tr><td><a href="docs/images/course/reuse-strategy.webp"><img src="docs/images/course/reuse-strategy.webp" alt="难用设计策略" width="100%"></a></td><td></td></tr>
+<tr><td>展示如何拆解、组织和重新使用知识。</td><td></td></tr>
+</table>
 
 ### 难全 · 知识体系化难
 
-![难全章节封面](docs/images/course/systematize-cover.webp)
+<table>
+<tr><th width="50%">难全章节封面</th><th width="50%">挑战三与学习反馈</th></tr>
+<tr><td><a href="docs/images/course/systematize-cover.webp"><img src="docs/images/course/systematize-cover.webp" alt="难全章节封面" width="100%"></a></td><td><a href="docs/images/course/systematize-challenge.webp"><img src="docs/images/course/systematize-challenge.webp" alt="挑战三与学习反馈" width="100%"></a></td></tr>
+<tr><td>说明个人知识难以形成体系的问题。</td><td>展示持续学习与反馈的设计方向。</td></tr>
+<tr><th width="50%">一期原型界面合集</th><th width="50%">一期分层架构图 Layered Diagram</th></tr>
+<tr><td><a href="docs/images/phase-one-prototype.webp"><img src="docs/images/phase-one-prototype.webp" alt="一期原型界面合集" width="100%"></a></td><td><a href="docs/images/phase-one-layered-diagram.webp"><img src="docs/images/phase-one-layered-diagram.webp" alt="一期分层架构图 Layered Diagram" width="100%"></a></td></tr>
+<tr><td>集中预览一期的原型界面。</td><td>展示一期方案的分层架构。</td></tr>
+<tr><th width="50%">一期系统流程图 Flow Chart</th><td></td></tr>
+<tr><td><a href="docs/images/phase-one-flow-chart.webp"><img src="docs/images/phase-one-flow-chart.webp" alt="一期系统流程图 Flow Chart" width="100%"></a></td><td></td></tr>
+<tr><td>展示输入、系统处理和输出之间的关系。</td><td></td></tr>
+</table>
 
-![挑战三与学习反馈](docs/images/course/systematize-challenge.webp)
-
-![一期原型界面合集](docs/images/phase-one-prototype.webp)
-
-![一期分层架构图 Layered Diagram](docs/images/phase-one-layered-diagram.webp)
-
-![一期系统流程图 Flow Chart](docs/images/phase-one-flow-chart.webp)
+</details>
