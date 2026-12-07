@@ -1,0 +1,92 @@
+diff --git a/dist/app.js b/dist/app.js
+index 79155a9..ea37a23 100644
+--- a/dist/app.js
++++ b/dist/app.js
+@@ -3263,6 +3263,52 @@ if (state.canvasLayout !== "mindmap-lr-v1") {
+   fitCanvas();
+ }
+ await renderReader();
++if (!isCloud) {
++  async function followDropinLink() {
++    const hash = location.hash;
++    const link = new URLSearchParams(hash.slice(1));
++    const projectId = link.get('dropin-project');
++    const docId = link.get('dropin-doc');
++    if (!projectId || !docId) return;
++    try {
++      const project = projectId === state.projectId ? state : await readSavedProject(projectId);
++      if (location.hash !== hash) return;
++      if (!project?.docs.some(doc => doc.id === docId)) throw new Error('找不到链接指向的本地资料');
++      if (project !== state) {
++        project.activeDoc = docId;
++        project.page = 1;
++        await switchProject(project);
++      } else if (state.activeDoc !== docId) {
++        state.activeDoc = docId;
++        state.page = 1;
++        await renderReader();
++        save();
++      }
++    } catch (error) {
++      toast(error.message);
++    } finally {
++      if (location.hash === hash) window.history.replaceState(window.history.state, '', location.pathname + location.search);
++    }
++  }
++  addEventListener('hashchange', followDropinLink);
++  await followDropinLink();
++
++  fetch('/api/dropin/opportunities', { headers: { 'X-DropIn-View': 'folio' } })
++    .then(response => response.ok ? response.json() : [])
++    .then(items => {
++      const next = items[0];
++      if (!next) return;
++      const url = new URL(next.folioUrl);
++      if (url.origin !== location.origin) return;
++      const link = document.createElement('a');
++      link.className = 'button';
++      link.href = url.href;
++      link.textContent = '继续读 · DropIn';
++      link.title = next.title || '打开已安排的文章';
++      document.querySelector('#feishu-sync-button')?.before(link);
++    })
++    .catch(() => {});
++}
+ checkStatus();
+ const unfinished=state.docs.find(d=>d.type==='pdf'&&!d.translationPDF&&d.fullTranslation?.id&&['queued','running'].includes(d.fullTranslation.status));
+ if(unfinished)translateFullPDF(unfinished,state,{resume:true});
+diff --git a/scripts/server.mjs b/scripts/server.mjs
+index 0c9b585..b1a4d85 100644
+--- a/scripts/server.mjs
++++ b/scripts/server.mjs
+@@ -13,6 +13,7 @@ const feishu = new FeishuSync();
+ import {FeishuComments} from './feishu-comments.mjs';
+ const feishuComments=new FeishuComments(feishu);
+ import { execFile } from "node:child_process";
++import { promisify } from "node:util";
+ import { readFile, stat } from "node:fs/promises";
+ import { resolve, extname, sep } from "node:path";
+ try {
+@@ -46,6 +47,22 @@ const server = http.createServer(async (req, res) => {
+       req.headers.host !== `localhost:${port}`
+     )
+       return json(403, { error: "Host not allowed" });
++    if (url.pathname === '/api/dropin/opportunities') {
++      const cwd = process.env.FOLIO_DROPIN_DIR;
++      const chat = process.env.FOLIO_DROPIN_CHAT;
++      if (!cwd || !/^oc_[a-zA-Z0-9]+$/.test(chat || '')) return json(200, []);
++      const origin = `http://${req.headers.host}`;
++      if (req.method !== 'GET' || req.headers['x-dropin-view'] !== 'folio' ||
++          (req.headers.origin && req.headers.origin !== origin)) return json(403, []);
++      try {
++        const { stdout } = await promisify(execFile)(process.execPath, ['src/cli.mjs', 'folio', chat, '--mapped'], {
++          cwd, timeout: 15_000, env: { ...process.env, DROPIN_FOLIO_URL: origin },
++        });
++        return json(200, JSON.parse(stdout).filter(item => item.folioUrl));
++      } catch {
++        return json(503, []);
++      }
++    }
+     if(url.pathname==='/api/capture/images'){
+       if(req.headers.origin&&![`http://localhost:${port}`,`http://127.0.0.1:${port}`].includes(req.headers.origin))return json(403,{error:'Origin not allowed'});
+       if(req.method!=='POST'||!req.headers['content-type']?.startsWith('application/json'))return json(415,{error:'JSON POST required'});let input='';for await(const chunk of req){input+=chunk;if(input.length>100000)return json(413,{error:'请求过大'});}return json(200,await captureImages(JSON.parse(input).urls));
