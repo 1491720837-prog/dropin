@@ -198,7 +198,11 @@ DropIn 二期现有版本已围绕飞书 IM Bot、待读收集与进度管理、
 
 ## 一期课程档案
 
-**《从信息到知识：主动式碎片化学习 Agent 设计研究》** 是与华为合作的课程研究课题。以下为课程阶段的团队原始产出。
+**《从信息到知识：主动式碎片化学习 Agent 设计研究》** 是D&I与华为合作的课程研究课题。
+
+### 一期原型视频
+
+https://github.com/user-attachments/assets/37fdf939-bd3f-40fd-b07d-d713f51a9cd5
 
 ### 研究背景
 
@@ -214,9 +218,6 @@ DropIn 二期现有版本已围绕飞书 IM Bot、待读收集与进度管理、
 
 ![一期研究梳理的三个核心痛点](docs/images/course/core-pain-points.webp)
 
-### 一期原型视频
-
-https://github.com/user-attachments/assets/37fdf939-bd3f-40fd-b07d-d713f51a9cd5
 
 ### 难取 · 知识复现难
 
