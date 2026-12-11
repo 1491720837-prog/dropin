@@ -1,6 +1,12 @@
 # DropIn 2.0
 **DropIn — Less Searching, More Learning.**
 
+DropIn 起源于同济大学设计创意学院（D&I）与华为合作的课程研究，探索如何通过主动式 AI Agent 将碎片化信息转化为个人知识。课程结束后，项目持续迭代与开发，逐步演进为面向日常学习、深度阅读和知识工作的个人知识助手。
+
+**一期原型演示**
+
+https://github.com/user-attachments/assets/37fdf939-bd3f-40fd-b07d-d713f51a9cd5
+
 **从一个收藏入口，到一个主动陪你学习的 AI 助手。**
 
 DropIn 是一个面向日常学习、深度阅读和知识工作的主动式个人知识助手（Proactive Personal Knowledge Agent）。
@@ -200,14 +206,10 @@ DropIn 二期现有版本已围绕飞书 IM Bot、待读收集与进度管理、
 ## 一期课程档案
 
 <details>
-<summary><strong>查看一期课程档案 · 研究、原型视频与设计图</strong></summary>
+<summary><strong>查看一期课程档案 · 研究与设计图</strong></summary>
 
 
 **《从信息到知识：主动式碎片化学习 Agent 设计研究》** 是D&I与华为合作的课程研究课题。
-
-### 一期原型视频
-
-https://github.com/user-attachments/assets/37fdf939-bd3f-40fd-b07d-d713f51a9cd5
 
 ### 研究背景
 
